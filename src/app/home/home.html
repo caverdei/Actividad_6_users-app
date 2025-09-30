@@ -1,0 +1,26 @@
+<h1 class="h3 mb-3">Usuarios</h1>
+
+@if (loading) {
+  <div class="alert alert-info">Cargando...</div>
+}
+
+@if (!loading) {
+  <div class="row g-3">
+    @for (u of users; track u._id) {
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100">
+          <img [src]="u.image" class="card-img-top" [alt]="u.username">
+          <div class="card-body">
+            <h5 class="card-title mb-1">{{ u.first_name }} {{ u.last_name }}</h5>
+            <p class="text-muted mb-3">@{{ u.username }}</p>
+            <div class="d-grid gap-2">
+              <a class="btn btn-sm btn-primary" [routerLink]="['/user', u._id]">Ver detalle</a>
+              <a class="btn btn-sm btn-warning" [routerLink]="['/updateuser', u._id]">Actualizar</a>
+              <button class="btn btn-sm btn-danger" (click)="deleteUser(u._id)">Borrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

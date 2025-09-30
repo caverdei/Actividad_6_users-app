@@ -1,0 +1,75 @@
+<h1 class="h3 mb-3">{{ isEdit ? 'Actualizar usuario' : 'Nuevo usuario' }}</h1>
+
+@if (loading) {
+  <div class="alert alert-info">Cargando usuario...</div>
+}
+
+@if (!loading) {
+<form [formGroup]="form" (ngSubmit)="submit()" class="card p-3 shadow-sm">
+  <div class="row g-3">
+    <!-- Nombre -->
+    <div class="col-md-6">
+      <label class="form-label">Nombre</label>
+      <input class="form-control" formControlName="first_name">
+      @if (form.controls.first_name.touched && form.controls.first_name.invalid) {
+        <div class="text-danger small">Campo obligatorio</div>
+      }
+    </div>
+
+    <!-- Apellidos -->
+    <div class="col-md-6">
+      <label class="form-label">Apellidos</label>
+      <input class="form-control" formControlName="last_name">
+      @if (form.controls.last_name.touched && form.controls.last_name.invalid) {
+        <div class="text-danger small">Campo obligatorio</div>
+      }
+    </div>
+
+    <!-- Usuario -->
+    <div class="col-md-6">
+      <label class="form-label">Usuario</label>
+      <input class="form-control" formControlName="username">
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+        <div class="text-danger small">Campo obligatorio</div>
+      }
+    </div>
+
+    <!-- Email -->
+    <div class="col-md-6">
+      <label class="form-label">Email</label>
+      <input class="form-control" formControlName="email" type="email">
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <div class="text-danger small">Email no válido</div>
+      }
+    </div>
+
+    <!-- Imagen -->
+    <div class="col-12">
+      <label class="form-label">Imagen (URL)</label>
+      <input class="form-control" formControlName="image" placeholder="https://...">
+      @if (form.controls.image.touched && form.controls.image.invalid) {
+        <div class="text-danger small">Debe ser una URL válida (http/https)</div>
+      }
+    </div>
+
+    <!-- Contraseña (solo crear) -->
+    @if (!isEdit) {
+      <div class="col-md-6">
+        <label class="form-label">Contraseña</label>
+        <input class="form-control" formControlName="password" type="password" placeholder="******">
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <div class="text-danger small">La contraseña es obligatoria y mínimo 6 caracteres</div>
+        }
+      </div>
+    }
+
+    <!-- Botones -->
+    <div class="col-12 d-flex gap-2 mt-3">
+      <button class="btn btn-primary" type="submit" [disabled]="submitting">
+        {{ isEdit ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <a class="btn btn-secondary" routerLink="/home">Cancelar</a>
+    </div>
+  </div>
+</form>
+}
